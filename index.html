@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="color-scheme" content="light">
+ <meta name="robots" content="noindex,nofollow">
+ <title>BVNK · Quản lý chỉ số chất lượng 2027</title>
+ <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+ <div id="loginScreen" class="auth-screen" hidden>
+   <div class="login-card">
+     <div class="login-brand"><span class="brand-logo brand-logo-lg">✚</span><span><strong>BVNK <em>QLCL</em></strong><small>QUẢN LÝ CHẤT LƯỢNG 2027</small></span></div>
+     <h1>Đăng nhập hệ thống</h1>
+     <p class="subtle">Hệ thống theo dõi chỉ số chất lượng bệnh viện</p>
+     <form id="loginForm" autocomplete="on">
+       <label>Tên đăng nhập<input type="text" id="loginUsername" name="username" autocomplete="username" required placeholder="Nhập tài khoản"></label>
+       <label>Mật khẩu<input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="Nhập mật khẩu"></label>
+       <button class="btn btn-primary wide" type="submit">Đăng nhập →</button>
+     </form>
+     <div class="login-footer">BV Ngoại khoa 115 Nghệ An · Dành cho người được phân quyền</div>
+     <p class="small-note">Lần đầu thiết lập? <a href="/setup.html">Tạo tài khoản quản trị</a></p>
+   </div>
+ </div>
+ <div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+   <div class="brand" id="brand"><span class="brand-logo">✚</span><span class="brand-text"><strong>BVNK <em>QLCL</em></strong><small>CHỈ SỐ CHẤT LƯỢNG 2027</small></span></div>
+   <div class="nav-label">QUẢN LÝ CHUNG</div>
+   <nav id="nav" class="nav">
+    <button class="nav-link active" data-view="dashboard" type="button"><span class="nav-ico">◫</span><span class="nav-text">Tổng quan</span></button>
+    <button class="nav-link" data-view="entry" type="button"><span class="nav-ico">▤</span><span class="nav-text">Nhập báo cáo</span></button>
+    <button class="nav-link" data-view="history" type="button"><span class="nav-ico">▦</span><span class="nav-text">Báo cáo đã nhập</span></button>
+    <button class="nav-link" data-view="annual" type="button"><span class="nav-ico">▥</span><span class="nav-text">Tổng hợp năm</span></button>
+    <button class="nav-link" data-view="users" type="button" id="userNav" hidden><span class="nav-ico">♙</span><span class="nav-text">Tài khoản & phân quyền</span></button>
+   </nav>
+   <div class="sidebar-bottom"><div class="sidebar-tip"><span>●</span> DỮ LIỆU BÁO CÁO 2027</div><button id="sideCollapse" class="collapse-btn" type="button">☰ <span class="nav-text">Thu gọn menu</span></button></div>
+  </aside>
+  <div id="mobileOverlay" class="mobile-overlay" hidden></div>
+  <div class="app-content">
+   <header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn" type="button" aria-label="Đóng mở menu">☰</button><div class="breadcrumbs">QUẢN LÝ CHẤT LƯỢNG <span>/</span> <b id="pageCrumb">Tổng quan</b></div></div><div class="top-right"><span class="year-pill">● NĂM 2027</span><div class="who"><span id="userAvatar" class="avatar">A</span><span><strong id="userName">Quản trị viên</strong><small id="userRole">Admin</small></span></div><button class="icon-btn exit" id="logoutBtn" type="button" title="Đăng xuất">⇥</button></div></header>
+   <main class="main">
+    <div class="page-title"><div><div class="eyebrow" id="pageEyebrow">CHỈ SỐ CHẤT LƯỢNG</div><h1 id="pageTitle">Tổng quan hệ thống</h1><p id="pageSubtitle">Theo dõi tiến độ nhập liệu các khoa/phòng</p></div><div class="title-actions"><label class="sr-only" for="year">Năm</label><select id="year" class="control"><option value="2027">Năm 2027</option><option value="2028">Năm 2028</option><option value="2026">Năm 2026</option></select><label class="sr-only" for="month">Tháng</label><select id="month" class="control"></select></div></div>
+    <section id="view-dashboard" class="view">
+     <div class="hero"><div><span class="hero-chip">HỆ THỐNG BÁO CÁO QLCL</span><h2>Chất lượng được đo lường.<br>Hiệu quả được nâng cao.</h2><p>Quản lý tập trung chỉ số theo từng khoa/phòng và kỳ báo cáo.</p></div><div class="hero-art"><span>27</span><small>QUALITY<br>MANAGEMENT</small></div></div>
+     <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Khoa/phòng phụ trách</div><div id="kpiDepartments" class="kpi-num">—</div><div class="kpi-desc">Có chỉ số báo cáo theo tháng</div></div><div class="kpi-card"><div class="kpi-label">Đã gửi báo cáo</div><div id="kpiSubmitted" class="kpi-num">—</div><div class="kpi-desc">Đã gửi hoặc đã phê duyệt</div></div><div class="kpi-card"><div class="kpi-label">Đang thực hiện</div><div id="kpiDraft" class="kpi-num">—</div><div class="kpi-desc">Đã lưu bản nháp</div></div><div class="kpi-card"><div class="kpi-label">Tỷ lệ dữ liệu đã nhập</div><div id="kpiPercent" class="kpi-num">—</div><div class="kpi-desc">Tính theo số ô cần nhập</div></div></div>
+     <div class="panel"><div class="panel-head"><div><h3>Tiến độ nhập báo cáo theo khoa/phòng</h3><p id="dashboardPeriodText">Dữ liệu tháng —</p></div><span class="tag tag-blue">Cập nhật từ Neon</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Đơn vị phụ trách</th><th>Dữ liệu đã nhập</th><th>Tiến độ</th><th>Trạng thái</th><th></th></tr></thead><tbody id="progressBody"><tr><td colspan="5" class="empty">Đang tải dữ liệu...</td></tr></tbody></table></div></div>
+    </section>
+    <section id="view-entry" class="view" hidden>
+      <div class="panel panel-controls"><div class="panel-head"><div><h3>Nhập dữ liệu chỉ số chất lượng</h3><p>Lưu bản nháp hoặc gửi báo cáo sau khi hoàn thành</p></div><span id="reportState" class="tag tag-muted">Chưa có báo cáo</span></div><div class="filters"><label>Đơn vị phụ trách<select id="entryDepartment" class="control"></select></label><label>Chu kỳ<select id="entryCycle" class="control"><option value="MONTH">Hằng tháng</option><option value="YEAR">Theo năm</option></select></label><button class="btn btn-outline" id="reloadEntry" type="button">↻ Tải lại</button></div></div>
+      <div id="entryContent" class="entry-content"><div class="empty-state">Chọn kỳ và khoa/phòng để nhập dữ liệu.</div></div>
+      <div id="entryActions" class="action-bar" hidden><span id="entryCounter">0/0 ô đã nhập</span><div><button class="btn btn-outline" id="reopenBtn" type="button" hidden>Mở lại báo cáo</button><button class="btn btn-outline" id="saveBtn" type="button">Lưu bản nháp</button><button class="btn btn-primary" id="submitBtn" type="button">Gửi báo cáo ✓</button></div></div>
+    </section>
+    <section id="view-history" class="view" hidden>
+      <div class="panel"><div class="panel-head"><div><h3>Báo cáo đã nhập</h3><p>Kiểm tra tình trạng các kỳ báo cáo trong năm</p></div></div><div class="filters"><label>Đơn vị phụ trách<select id="historyDepartment" class="control"></select></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Kỳ báo cáo</th><th>Ngày cập nhật</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
+    </section>
+    <section id="view-annual" class="view" hidden><div class="panel"><div class="panel-head"><div><h3>Bảng tổng hợp chỉ số chất lượng</h3><p>12 tháng và 4 quý; chưa tự đánh giá khi chưa cấu hình mục tiêu</p></div><button id="exportCsv" class="btn btn-outline" type="button">↓ Xuất CSV</button></div><div class="filters"><label>Đơn vị phụ trách<select id="annualDepartment" class="control"></select></label></div><div class="table-scroll annual-scroll"><table class="data-table annual-table"><thead><tr><th>Chỉ số / Khoa</th><th>Trường dữ liệu</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Giá trị năm</th><th>Mục tiêu</th><th>Đánh giá</th></tr></thead><tbody id="annualBody"></tbody></table></div><div class="help-line">Quý để trống khi chỉ số chưa có quy tắc tính được phê duyệt. Không tính trung bình tỷ lệ một cách tùy ý.</div></div></section>
+    <section id="view-users" class="view" hidden><div class="columns"><div class="panel"><div class="panel-head"><div><h3>Tạo tài khoản khoa/phòng</h3><p>Mỗi khoa/phòng chỉ nhập các chỉ số được giao</p></div></div><form id="newUserForm" class="stack"><label>Tên đăng nhập<input id="newUsername" class="control" required placeholder="vd: khth" pattern="[a-z0-9._-]{3,40}"></label><label>Họ và tên<input id="newFullName" class="control" required placeholder="Nguyễn Văn A"></label><label>Vai trò<select id="newRole" class="control"><option value="department">Nhân viên khoa/phòng</option><option value="qlcl_manager">Quản lý chất lượng</option></select></label><label id="newDepartmentGroup">Khoa/phòng<select id="newDepartment" class="control"></select></label><label>Mật khẩu ban đầu<input id="newPassword" type="password" class="control" minlength="12" required placeholder="Tối thiểu 12 ký tự"></label><button type="submit" class="btn btn-primary">+ Tạo tài khoản</button></form></div><div class="panel"><div class="panel-head"><div><h3>Danh sách người dùng</h3><p>Tài khoản hiện có trong hệ thống</p></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Họ tên</th><th>Tài khoản</th><th>Quyền</th><th>Đơn vị</th></tr></thead><tbody id="usersBody"></tbody></table></div></div></div></section>
+    <footer class="footer">© 2027 BV Ngoại khoa 115 Nghệ An · Hệ thống quản lý chỉ số chất lượng <span>Phiên bản thử nghiệm 1.0</span></footer>
+   </main>
+  </div>
+ </div>
+ <div id="toast" class="toast" role="status" aria-live="polite"></div>
+ <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
