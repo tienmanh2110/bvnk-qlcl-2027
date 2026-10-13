@@ -1,36 +1,70 @@
 import bcrypt from 'bcryptjs';
-import {sql} from '../lib/db.mjs';
+import {randomBytes} from 'node:crypto';
+import {db,sql} from '../lib/db.mjs';
 import {ok,method,rejectCrossOrigin,dataBody,err,failure} from '../lib/http.mjs';
 import {requireUser,requireAdmin} from '../lib/auth.mjs';
 export default async function handler(req,res){
  if(!method(req,res,['GET','POST']))return;
- try {
-   const user=await requireUser(req,res);if(!user)return;
-   requireAdmin(user);
-   if(req.method==='GET'){
-     const rows=await sql(`SELECT u.id,u.username,u.full_name,u.role,u.is_active,d.code AS department_code,d.name AS department_name
-       FROM app_users u LEFT JOIN departments d ON d.id=u.department_id ORDER BY u.id`);
-     return ok(res,{users:rows});
+ try{
+  const actor=await requireUser(req,res);if(!actor)return;requireAdmin(actor);
+  if(req.method==='GET'){
+   const users=await sql(`SELECT u.id,u.username,u.full_name,u.role,u.is_active,u.must_change_password,
+     d.code AS department_code,d.name AS department_name,d.is_active AS department_active,e.is_active AS employee_active,e.id AS employee_id,e.employee_code
+     FROM app_users u LEFT JOIN departments d ON d.id=u.department_id
+     LEFT JOIN employees e ON e.user_id=u.id ORDER BY u.id DESC`);
+   return ok(res,{users});
+  }
+  if(rejectCrossOrigin(req,res))return;
+  const b=dataBody(req),action=String(b.action||'');
+  if(!['create','set_status','reset_password'].includes(action))throw err('Hành động không hợp lệ');
+  const client=await db().connect();
+  try{
+   await client.query('BEGIN');
+   let user,temporary_password,event;
+   if(action==='create'){
+    const username=String(b.username||'').trim().toLowerCase();
+    const full_name=String(b.full_name||'').trim();
+    const role=String(b.role||'department');
+    if(!/^[a-z0-9._-]{3,40}$/.test(username)||!full_name||full_name.length>120)throw err('Tên đăng nhập hoặc họ tên không hợp lệ');
+    if(!['department','qlcl_manager'].includes(role))throw err('Vai trò không hợp lệ');
+    let depId=null;
+    if(role==='department'){
+     const dep=(await client.query('SELECT id FROM departments WHERE code=$1 AND is_active=TRUE FOR UPDATE',[String(b.department_code||'')])).rows[0];
+     if(!dep)throw err('Chọn khoa/phòng đang hoạt động');depId=dep.id;
+    }
+    temporary_password=randomBytes(21).toString('base64url');
+    const hash=await bcrypt.hash(temporary_password,12);
+    user=(await client.query(`INSERT INTO app_users(username,full_name,password_hash,role,department_id,must_change_password)
+      VALUES($1,$2,$3,$4,$5,TRUE) RETURNING id,username`,[username,full_name,hash,role,depId])).rows[0];
+    event='CREATE_USER';
+   }else{
+    const id=Number(b.id);if(!Number.isSafeInteger(id)||id<1)throw err('ID tài khoản không hợp lệ');
+    user=(await client.query(`SELECT u.id,u.role,u.username,u.department_id,u.is_active,e.is_active AS employee_active
+      FROM app_users u LEFT JOIN employees e ON e.user_id=u.id WHERE u.id=$1 FOR UPDATE`,[id])).rows[0];
+    if(!user)throw err('Không tìm thấy tài khoản',404);
+    if(action==='set_status'){
+      if(user.role==='admin'||String(user.id)===String(actor.id))throw err('Không được khóa/kích hoạt tài khoản quản trị bằng chức năng này',403);
+      if(typeof b.is_active!=='boolean')throw err('Trạng thái không hợp lệ');
+      if(b.is_active){
+        const dept=(await client.query('SELECT is_active FROM departments WHERE id=$1 FOR UPDATE',[user.department_id])).rows[0];
+        if(user.department_id&&!dept?.is_active)throw err('Khoa/phòng đã khóa, không thể kích hoạt tài khoản',409);
+        if(user.employee_active===false)throw err('Nhân viên đã ngừng hoạt động. Hãy kích hoạt nhân viên trước.',409);
+      }
+      await client.query('UPDATE app_users SET is_active=$1,session_version=session_version+1 WHERE id=$2',[b.is_active,id]);
+      event=b.is_active?'ACTIVATE_USER':'DISABLE_USER';
+    }else{
+      if(user.role==='admin'||String(user.id)===String(actor.id))throw err('Không hỗ trợ cấp lại mật khẩu Admin tại mục này để tránh khóa tài khoản quản trị',403);
+      temporary_password=randomBytes(21).toString('base64url');
+      const hash=await bcrypt.hash(temporary_password,12);
+      await client.query(`UPDATE app_users SET password_hash=$1,must_change_password=TRUE,
+         session_version=session_version+1 WHERE id=$2`,[hash,id]);
+      event='RESET_PASSWORD';
+    }
    }
-   if(rejectCrossOrigin(req,res))return;
-   const b=dataBody(req);if(b.action!=='create')throw err('Phiên bản này chỉ hỗ trợ tạo tài khoản mới');
-   const username=String(b.username||'').trim().toLowerCase();
-   const full_name=String(b.full_name||'').trim();
-   const role=String(b.role||'department');
-   const password=String(b.password||'');
-   if(!/^[a-z0-9._-]{3,40}$/.test(username))throw err('Tên đăng nhập chỉ dùng chữ thường, số, dấu chấm, gạch ngang hoặc gạch dưới (3–40 ký tự)');
-   if(!full_name||full_name.length>120||password.length<12||password.length>128)throw err('Họ tên không hợp lệ hoặc mật khẩu chưa đủ 12 ký tự');
-   if(!['department','qlcl_manager'].includes(role))throw err('Vai trò không hợp lệ');
-   let depId=null;
-   if(role==='department'){
-     const rows=await sql('SELECT id FROM departments WHERE code=$1 AND is_active=TRUE',[String(b.department_code||'')]);
-     if(!rows[0])throw err('Chọn khoa/phòng hợp lệ');
-     depId=rows[0].id;
-   }
-   const hash=await bcrypt.hash(password,12);
-   const rows=await sql('INSERT INTO app_users(username,full_name,password_hash,role,department_id) VALUES ($1,$2,$3,$4,$5) RETURNING id,username,full_name,role',
-     [username,full_name,hash,role,depId]);
-   await sql(`INSERT INTO audit_logs(actor_id,event_type,object_type,object_id) VALUES ($1,'CREATE_USER','app_user',$2)`,[user.id,String(rows[0].id)]);
-   return ok(res,{message:'Đã tạo tài khoản',user:rows[0]},201);
+   await client.query(`INSERT INTO audit_logs(actor_id,event_type,object_type,object_id,metadata)
+      VALUES($1,$2,'app_user',$3,$4::jsonb)`,[actor.id,event,String(user.id),JSON.stringify({username:user.username})]);
+   await client.query('COMMIT');
+   return ok(res,{message:'Thao tác thành công',user, ...(temporary_password?{temporary_password,username:user.username}: {})});
+  }catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}
  }catch(e){return failure(res,e);}
 }

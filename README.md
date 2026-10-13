@@ -1,95 +1,55 @@
-# BVNK – Quản lý chỉ số chất lượng 2027 (v1.0)
+# BVNK – Quản lý chỉ số chất lượng 2027 | NÂNG CẤP 1 (v1.1)
 
-Bộ khởi tạo website báo cáo QLCL theo **phương án A: khoa/phòng phụ trách nhập tập trung**, dùng đúng bảng Neon đã tạo bằng file `qlcl_2027_neon_schema.sql`.
+Được tạo trên mã nguồn website v1.0 đã gửi trong cuộc trao đổi: **Phương án A – phòng/khoa phụ trách nhập tập trung**. Bổ sung quản lý khoa/phòng, hồ sơ nhân viên, tài khoản và quy trình đổi mật khẩu lần đầu. Giữ nguyên các chức năng báo cáo v1.0.
 
-## 1. Điều kiện trước khi bắt đầu
-- Bạn đã chạy file SQL trước đó trong Neon và có các bảng `departments`, `indicators`, `indicator_items`, `indicator_fields`, `reports`, `report_values`, `app_users`.
-- Trong Neon SQL Editor chạy:
+## Phải làm theo đúng thứ tự
+
+1. **Sao lưu database Neon** và lưu bản code GitHub v1.0 trước khi thay đổi (ít nhất tạo Git commit / tag trước bản nâng cấp).
+2. Mở **Neon Console → đúng project → SQL Editor**, chạy **toàn bộ nội dung** `sql/01_nang_cap_quan_tri.sql`. Đó là SQL cập nhật, không phải SQL dựng lại. Tuyệt đối **không chạy lại hoặc thay thế bằng lệnh DROP DATABASE**.
+3. Kiểm tra trong Neon:
+
 ```sql
-SELECT (SELECT count(*) FROM departments) AS departments,
-       (SELECT count(*) FROM indicators) AS indicators,
-       (SELECT count(*) FROM indicator_items) AS indicator_items;
+SELECT (SELECT count(*) FROM departments) AS khoa_phong,
+       (SELECT count(*) FROM app_users) AS tai_khoan,
+       (SELECT count(*) FROM employees) AS nhan_vien;
 ```
-- Kết quả dự kiến `12 | 18 | 112`.
 
-## 2. Upload lên GitHub
-1. Tạo repository **Private** tên `bvnk-qlcl-2027` (hoặc tên tùy chọn).
-2. Giải nén ZIP này trên máy.
-3. Trong GitHub, chọn **Add file → Upload files**.
-4. Kéo **toàn bộ file và các thư mục BÊN TRONG** thư mục `BVNK_QLCL_2027_v1` lên repository, KHÔNG tải cả thư mục cha thành một thư mục con.
-5. Kiểm tra GitHub ở thư mục gốc thấy `index.html`, `setup.html`, `package.json`, thư mục `api/`, `lib/`, `assets/`.
-6. **KHÔNG** tải file `.env` chứa mật khẩu thật lên GitHub.
+Bảng `employees` mới ban đầu sẽ có 0 dòng. Các tài khoản Admin đã tạo vẫn giữ nguyên.
 
-## 3. Tạo Project Vercel
-1. Mở https://vercel.com/dashboard → **Add New → Project**.
-2. Import repository GitHub trên.
-3. Framework Preset chọn **Other** (hoặc để Vercel tự nhận diện), Root Directory để `./`.
-4. Không nhập Build Command tùy chỉnh, Output Directory để mặc định.
-5. Vào **Project → Settings → Environment Variables** và tạo:
+4. Mở repository GitHub **bvnk-qlcl-2027**. Tải **nội dung của ZIP** lên thư mục gốc, ghi đè các file hiện có cùng tên và bổ sung API mới. Bạn có thể thay cả repository nếu chắc chắn không có code tự chỉnh sau bản 401 fix; nếu đã tự chỉnh, cần so sánh/merge trước để tránh ghi đè.
+5. Kiểm tra thư mục gốc GitHub vẫn có `index.html`, `api/`, `lib/`, `assets/`, `package.json`, `vercel.json`. **Không đặt tất cả trong thư mục con**. Không đưa `.env` thật hay mật khẩu lên GitHub.
+6. Vercel tự động deploy khi GitHub có commit mới; xem **Deployments → Ready**. Nếu không tự deploy thì redeploy. Các biến `DATABASE_URL`, `SESSION_SECRET`, `SETUP_TOKEN` **giữ nguyên**, không phải nhập lại.
+7. Truy cập website Vercel và **đăng nhập lại bằng tài khoản Admin hiện có** (session cũ hết hiệu lực vì nâng cấp định dạng phiên). Không tạo lại Admin.
 
-| Name | Value | Lưu ý |
-|------|-------|-------|
-| `DATABASE_URL` | Neon **Pooled connection string** | Từ Neon Console → Connect. Có `-pooler` trong hostname. |
-| `SESSION_SECRET` | chuỗi ngẫu nhiên tối thiểu 32 ký tự | Tự tạo, giữ bí mật, không đổi nếu không cần. |
-| `SETUP_TOKEN` | mã ngẫu nhiên tối thiểu 24 ký tự | Dùng một lần ở `/setup.html`. |
+## Chức năng mới
 
-Nếu đã Deploy trước khi thêm biến, vào **Deployments → Redeploy** để deployment mới nhận biến. Chọn **Production** cho cả ba biến.
+- **Quản lý khoa/phòng:** Thêm, sửa tên, khóa và kích hoạt lại. Mã khoa/phòng không đổi sau khi tạo. Khóa khoa/phòng làm người dùng thuộc đơn vị không đăng nhập/truy cập API nghiệp vụ; người dùng mới không thể được gán vào khoa/phòng đã khóa. Dữ liệu, báo cáo, tài khoản cũ vẫn tồn tại.
+- **Quản lý nhân viên:** Thêm nhân viên với mã như `NV001`; tự tạo tài khoản `nv001` có vai trò khoa/phòng, thuộc đúng đơn vị. Chỉnh sửa họ tên/chức danh/khoa. Ngừng nhân viên sẽ đồng thời khóa tài khoản, kích hoạt lại cần khoa/phòng hoạt động.
+- **Quản lý tài khoản:** Danh sách tài khoản, khóa/kích hoạt tài khoản không phải Admin, cấp lại mật khẩu tạm cho tài khoản không phải Admin. Những tài khoản thủ công đã tạo từ trước vẫn giữ nguyên.
+- **Đổi mật khẩu bắt buộc:** Mật khẩu tạm sinh ngẫu nhiên tại server, chỉ hiển thị 1 lần sau khi tạo/cấp lại. Người dùng phải đổi mật khẩu lần đầu trước khi xem Dashboard hoặc nhập số liệu. Không sử dụng mã nhân viên làm mật khẩu mặc định vì dễ đoán.
+- **Bảo vệ phiên:** Khóa tài khoản, ngừng nhân viên, điều chuyển nhân viên, đặt lại mật khẩu và đổi mật khẩu đều làm phiên cũ mất hiệu lực (đơn vị bị khóa bị kiểm tra khi xác thực).
+- Nhật ký tạo/sửa/khóa tại `audit_logs`.
 
-Cách tạo 2 chuỗi bí mật bằng Node trên máy (không cần gửi cho ai):
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
-```
-Chạy hai lần: một lần cho `SESSION_SECRET`, một lần cho `SETUP_TOKEN`.
+## Kiểm tra nhanh sau triển khai
 
-## 4. Tạo Admin đầu tiên
-1. Truy cập `https://TEN-PROJECT.vercel.app/setup.html` (thay tên bằng tên miền Vercel thực tế của bạn).
-2. Điền `SETUP_TOKEN` bạn vừa cấu hình, tên đăng nhập Admin và mật khẩu **ít nhất 12 ký tự**.
-3. Nhấn **Tạo tài khoản đầu tiên**.
-4. Trở về trang chủ `/` để đăng nhập.
-5. Sau khi tạo thành công, endpoint này từ chối tạo lại Admin vì DB đã có người dùng. Có thể loại bỏ `SETUP_TOKEN` khỏi môi trường production và triển khai lại nếu muốn.
+1. Admin vào **Quản lý khoa/phòng**, thấy các đơn vị đã có từ SQL cũ. Có thể thử tạo đơn vị giả `DEMO` rồi ngừng sử dụng, **không** làm thử trên đơn vị có dữ liệu thật.
+2. Admin vào **Quản lý nhân viên**, tạo `NVTEST01` cho khoa/phòng đang hoạt động. Màn hình hiển thị tên đăng nhập và mật khẩu **chỉ một lần**. Lưu an toàn trước khi đóng.
+3. Đăng xuất Admin, đăng nhập `nvtest01` với mật khẩu tạm. Phần mềm yêu cầu **đổi mật khẩu**. Sau khi đổi, người dùng chỉ thấy đơn vị được gán (nhập báo cáo phương án A).
+4. Đăng nhập lại Admin và khóa nhân viên thử nghiệm; xác nhận người dùng không thể đăng nhập. Mở lại khi cần. Không cần xóa hồ sơ/báo cáo.
+5. Kiểm tra **Nhập báo cáo** và **Tổng hợp năm** còn hiển thị như phiên bản trước.
 
-## 5. Tạo tài khoản cho các khoa/phòng
-Vào **Tài khoản & phân quyền**, chọn vai trò **Nhân viên khoa/phòng**, chọn khoa/phòng, nhập username + mật khẩu. Mỗi tài khoản chỉ nhìn thấy và được lưu dữ liệu của phòng/khoa mình. Admin và QLCL Manager có thể xem tất cả đơn vị.
+## Lưu ý và giới hạn
 
-## 6. Kiểm thử đầu tiên (không dùng dữ liệu bệnh nhân)
-- Đăng nhập Admin, chọn **Nhập báo cáo → Phòng KHTH → Tháng 1/2027**.
-- Nhập thử một ô (ví dụ Số lần khám bệnh / Toàn viện), chọn **Lưu bản nháp**.
-- Tải lại trang và kiểm tra số đã lưu vẫn giữ.
-- Vào **Tổng quan** để xem thanh tiến độ thay đổi.
-- Vào **Tổng hợp năm** để xem giá trị tháng 1.
-- Không nhấn **Gửi báo cáo** khi còn trống các ô cần nhập.
+- **Giai đoạn này chỉ triển khai nhóm 1**: khoa/phòng, nhân viên, tài khoản. Phân công chỉ số hàng loạt, kỳ báo cáo, nhắc hạn, import/export Excel mới sẽ thực hiện ở giai đoạn sau.
+- Thay đổi khoa/phòng trong hồ sơ nhân viên làm chuyển **phạm vi truy cập tài khoản từ thời điểm hiện tại**, không chuyển báo cáo lịch sử của đơn vị cũ.
+- Hiện giao diện thống kê chỉ chọn các khoa/phòng còn hoạt động. Việc tra cứu lịch sử của đơn vị đã khóa trên giao diện riêng sẽ bổ sung sau; dữ liệu gốc vẫn lưu trong Neon.
+- Mỗi nhân viên mới được gán **vai trò `department`**, đúng mô hình nhập tập trung. Nếu cần QLCL manager có thể tạo tài khoản riêng từ trang **Tài khoản & phân quyền**.
+- Mã nhân viên (ví dụ `NV001`) được chuyển thành username viết thường (`nv001`); tài khoản có username trùng sẽ bị từ chối.
+- **Bảo mật:** Website mới ở mức thử nghiệm nội bộ, không nhập hồ sơ hay thông tin định danh bệnh nhân. Cần thêm rate-limit đăng nhập, CSRF defense phù hợp, giám sát và thử nghiệm bảo mật trước khi đưa vào vận hành chính thức. Không gửi mật khẩu, `DATABASE_URL`, `SESSION_SECRET` hoặc `SETUP_TOKEN` trong ảnh/chát.
+- Mã nguồn đã kiểm tra **cú pháp Node.js**, các ID giao diện trùng/thiếu. Chưa thể chạy kiểm thử với Neon/Vercel của bạn từ đây, nên cần thực hiện các ca kiểm thử sau khi deploy.
 
-## 7. Đã có trong v1
-- Giao diện Dashboard, Sidebar thu gọn, Header dùng chung, tương thích màn hình nhỏ.
-- Đăng nhập bằng mật khẩu hash bcrypt, session cookie HttpOnly/Secure/SameSite.
-- Tạo Admin lần đầu bằng mã thiết lập riêng.
-- Admin thêm tài khoản khoa/phòng; khóa truy cập khoa khác tại API.
-- Đọc danh mục 18 chỉ số, các dòng và trường nhập từ Neon.
-- Nhập báo cáo hằng tháng hoặc theo năm (chỉ số 11).
-- Lưu bản nháp; gửi báo cáo khi đủ trường; khóa sửa sau khi gửi. Admin / QLCL Manager có thể mở lại.
-- Dashboard theo dõi **số ô nhập**, không tự tuyên bố đạt/chưa đạt mục tiêu.
-- Bảng tổng hợp 12 tháng; xuất CSV mở bằng Excel.
-- Quý tính **chỉ với** quy tắc SUM, AVERAGE, LAST_VALUE đã đặt chính thức trong `indicators.quarter_rollup`. Các chỉ số còn lại hiển thị `—` vì cần duyệt công thức.
-- Nhật ký cơ bản khi thao tác.
+## Khi báo lỗi
 
-## 8. Chưa triển khai trong v1
-- Giao diện quản lý mục tiêu và quy tắc tính toán tử số/mẫu số.
-- Tự kết luận ĐẠT/KHÔNG ĐẠT khi chưa có mục tiêu năm 2027.
-- Workflow phê duyệt hoàn chỉnh, đổi mật khẩu, vô hiệu hóa tài khoản và xuất PDF.
-- Xác thực đa yếu tố, khóa/rate limit đăng nhập phân tán, cơ chế thu hồi session tức thì, kiểm tra bảo mật chuyên sâu.
-- Đồng bộ ghi 2 chiều với Google Sheet nguồn. Google Sheet chỉ dùng làm nguồn thiết kế danh mục ban đầu.
-- Trang cấu hình tự tạo chỉ số ngay trên website.
-
-**Lưu ý bảo mật:** Bản này phù hợp để **triển khai thử nghiệm nội bộ với dữ liệu chỉ số tổng hợp không định danh**. Trước khi vận hành thực tế, cần tăng cường kiểm soát đăng nhập và nhật ký, chính sách sao lưu, kiểm thử phân quyền, HTTPS/tên miền, yêu cầu bảo mật CNTT của bệnh viện. Không nhập dữ liệu bệnh nhân, danh tính hoặc hồ sơ y tế cá nhân trong phiên bản thử nghiệm.
-
-## 9. Lưu ý về SQL đã chạy
-- File SQL cũ phân loại chỉ số 11 là `YEAR`, các chỉ số còn lại là `MONTH`.
-- Chỉ số 19 có 2 nhóm **Thực tế / Làm báo cáo** × 3 trường số; phiên bản hiện tại nhập số thủ công, chưa tự tính tỷ lệ.
-- Mục tiêu năm 2027 đang là `UNSET`, không tự ý coi là đạt hay không đạt.
-- Hai tab `Khám bệnh` và `Tổ chức-nhân sự-pháp chế` hiện chưa có chỉ số được xác định, nên sẽ không có form nhập ở bản khởi tạo.
-
-## 10. Khi website lỗi
-- Mã 500 ở `/api/setup`: kiểm tra Vercel Logs, `DATABASE_URL`, Neon DB/schema.
-- Login không hoạt động sau khi tạo Admin: kiểm tra `SESSION_SECRET` dài >= 32 ký tự, HTTPS, biến production.
-- Báo cáo trống: kiểm tra phòng/khoa và chu kỳ MONTH/YEAR; xem lại câu SELECT tại bước 1.
-- Không lưu được: xem lỗi trả từ `/api/report` trong Network tab; kiểm tra trạng thái báo cáo (SUBMITTED thì phải mở lại).
+- Nếu `/api/departments` hoặc `/api/employees` báo `500`, thường là **chưa chạy đúng file SQL nâng cấp** hoặc kết nối tới **database Neon khác**. Xem **Vercel → Logs** để tìm thông báo cụ thể, không chia sẻ secret.
+- Nếu lỗi 404 API, kiểm tra file mới có `api/departments.mjs`, `api/employees.mjs`, `api/profile.mjs` tại đúng thư mục gốc.
+- Nếu sau nâng cấp thấy màn hình đăng nhập, đây là bình thường: phiên cũ không còn hiệu lực, đăng nhập lại bằng mật khẩu Admin cũ.

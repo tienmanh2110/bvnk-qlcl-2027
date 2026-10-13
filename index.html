@@ -23,6 +23,21 @@
      <p class="small-note">Lần đầu thiết lập? <a href="/setup.html">Tạo tài khoản quản trị</a></p>
    </div>
  </div>
+
+ <div id="changePasswordScreen" class="auth-screen" hidden>
+  <div class="login-card">
+   <div class="login-brand"><span class="brand-logo brand-logo-lg">✚</span><span><strong>BVNK <em>QLCL</em></strong><small>BẢO MẬT TÀI KHOẢN</small></span></div>
+   <h1>Đổi mật khẩu bắt buộc</h1>
+   <p class="subtle">Tài khoản mới hoặc vừa được cấp lại mật khẩu. Hãy đổi trước khi sử dụng hệ thống.</p>
+   <form id="changePasswordForm">
+    <label>Mật khẩu được cấp<input type="password" id="currentPassword" autocomplete="current-password" required></label>
+    <label>Mật khẩu mới<input type="password" id="changePassword" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+    <label>Nhập lại mật khẩu mới<input type="password" id="confirmPassword" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+    <button class="btn btn-primary wide" type="submit">Đổi mật khẩu và vào hệ thống →</button>
+    <button id="changeLogout" class="btn btn-outline wide" type="button">Đăng xuất</button>
+   </form>
+  </div>
+ </div>
  <div id="app" class="app" hidden>
   <aside class="sidebar" id="sidebar">
    <div class="brand" id="brand"><span class="brand-logo">✚</span><span class="brand-text"><strong>BVNK <em>QLCL</em></strong><small>CHỈ SỐ CHẤT LƯỢNG 2027</small></span></div>
@@ -32,6 +47,8 @@
     <button class="nav-link" data-view="entry" type="button"><span class="nav-ico">▤</span><span class="nav-text">Nhập báo cáo</span></button>
     <button class="nav-link" data-view="history" type="button"><span class="nav-ico">▦</span><span class="nav-text">Báo cáo đã nhập</span></button>
     <button class="nav-link" data-view="annual" type="button"><span class="nav-ico">▥</span><span class="nav-text">Tổng hợp năm</span></button>
+    <button class="nav-link" data-view="departments" id="departmentNav" hidden><span class="nav-ico">▧</span><span class="nav-text">Quản lý khoa/phòng</span></button>
+    <button class="nav-link" data-view="employees" id="employeeNav" hidden><span class="nav-ico">♧</span><span class="nav-text">Quản lý nhân viên</span></button>
     <button class="nav-link" data-view="users" type="button" id="userNav" hidden><span class="nav-ico">♙</span><span class="nav-text">Tài khoản & phân quyền</span></button>
    </nav>
    <div class="sidebar-bottom"><div class="sidebar-tip"><span>●</span> DỮ LIỆU BÁO CÁO 2027</div><button id="sideCollapse" class="collapse-btn" type="button">☰ <span class="nav-text">Thu gọn menu</span></button></div>
@@ -55,8 +72,58 @@
       <div class="panel"><div class="panel-head"><div><h3>Báo cáo đã nhập</h3><p>Kiểm tra tình trạng các kỳ báo cáo trong năm</p></div></div><div class="filters"><label>Đơn vị phụ trách<select id="historyDepartment" class="control"></select></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Kỳ báo cáo</th><th>Ngày cập nhật</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
     </section>
     <section id="view-annual" class="view" hidden><div class="panel"><div class="panel-head"><div><h3>Bảng tổng hợp chỉ số chất lượng</h3><p>12 tháng và 4 quý; chưa tự đánh giá khi chưa cấu hình mục tiêu</p></div><button id="exportCsv" class="btn btn-outline" type="button">↓ Xuất CSV</button></div><div class="filters"><label>Đơn vị phụ trách<select id="annualDepartment" class="control"></select></label></div><div class="table-scroll annual-scroll"><table class="data-table annual-table"><thead><tr><th>Chỉ số / Khoa</th><th>Trường dữ liệu</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Giá trị năm</th><th>Mục tiêu</th><th>Đánh giá</th></tr></thead><tbody id="annualBody"></tbody></table></div><div class="help-line">Quý để trống khi chỉ số chưa có quy tắc tính được phê duyệt. Không tính trung bình tỷ lệ một cách tùy ý.</div></div></section>
-    <section id="view-users" class="view" hidden><div class="columns"><div class="panel"><div class="panel-head"><div><h3>Tạo tài khoản khoa/phòng</h3><p>Mỗi khoa/phòng chỉ nhập các chỉ số được giao</p></div></div><form id="newUserForm" class="stack"><label>Tên đăng nhập<input id="newUsername" class="control" required placeholder="vd: khth" pattern="[a-z0-9._-]{3,40}"></label><label>Họ và tên<input id="newFullName" class="control" required placeholder="Nguyễn Văn A"></label><label>Vai trò<select id="newRole" class="control"><option value="department">Nhân viên khoa/phòng</option><option value="qlcl_manager">Quản lý chất lượng</option></select></label><label id="newDepartmentGroup">Khoa/phòng<select id="newDepartment" class="control"></select></label><label>Mật khẩu ban đầu<input id="newPassword" type="password" class="control" minlength="12" required placeholder="Tối thiểu 12 ký tự"></label><button type="submit" class="btn btn-primary">+ Tạo tài khoản</button></form></div><div class="panel"><div class="panel-head"><div><h3>Danh sách người dùng</h3><p>Tài khoản hiện có trong hệ thống</p></div></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Họ tên</th><th>Tài khoản</th><th>Quyền</th><th>Đơn vị</th></tr></thead><tbody id="usersBody"></tbody></table></div></div></div></section>
-    <footer class="footer">© 2027 BV Ngoại khoa 115 Nghệ An · Hệ thống quản lý chỉ số chất lượng <span>Phiên bản thử nghiệm 1.0</span></footer>
+    <section id="view-departments" class="view" hidden>
+      <div class="columns admin-columns">
+       <div class="panel"><div class="panel-head"><div><h3 id="departmentFormTitle">Thêm khoa/phòng</h3><p>Mã đơn vị không thay đổi sau khi tạo</p></div></div>
+        <form id="departmentForm" class="stack">
+         <input type="hidden" id="editDepartmentId">
+         <label>Mã đơn vị<input id="departmentCode" class="control" maxlength="30" required placeholder="VD: GMHS"></label>
+         <label>Tên khoa/phòng<input id="departmentName" class="control" maxlength="150" required placeholder="Khoa Gây mê hồi sức"></label>
+         <div class="form-buttons"><button class="btn btn-primary" id="saveDepartmentBtn" type="submit">+ Lưu khoa/phòng</button><button class="btn btn-outline" id="cancelDepartmentEdit" type="button" hidden>Hủy sửa</button></div>
+        </form></div>
+       <div class="panel"><div class="panel-head"><div><h3>Danh mục khoa/phòng</h3><p>Khóa đơn vị không xóa dữ liệu lịch sử</p></div></div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Mã / Tên đơn vị</th><th>Nhân viên</th><th>Tài khoản</th><th>Chỉ số</th><th>Báo cáo</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="departmentBody"></tbody></table></div></div>
+      </div>
+    </section>
+    <section id="view-employees" class="view" hidden>
+     <div class="columns admin-columns">
+      <div class="panel"><div class="panel-head"><div><h3 id="employeeFormTitle">Thêm nhân viên</h3><p>Tài khoản đăng nhập sẽ được tự tạo theo mã nhân viên</p></div></div>
+       <form id="employeeForm" class="stack">
+        <input type="hidden" id="editEmployeeId">
+        <label>Mã nhân viên<input id="employeeCode" class="control" maxlength="30" required placeholder="VD: NV001"></label>
+        <label>Họ và tên<input id="employeeName" class="control" maxlength="120" required placeholder="Họ và tên nhân viên"></label>
+        <label>Chức danh (không bắt buộc)<input id="employeeTitle" class="control" maxlength="120" placeholder="Nhân viên phụ trách báo cáo"></label>
+        <label>Khoa/phòng<select id="employeeDepartment" class="control" required></select></label>
+        <div class="form-buttons"><button class="btn btn-primary" type="submit">+ Lưu nhân viên</button><button class="btn btn-outline" id="cancelEmployeeEdit" type="button" hidden>Hủy sửa</button></div>
+       </form></div>
+      <div class="panel"><div class="panel-head"><div><h3>Hồ sơ nhân viên</h3><p>Khóa nhân viên sẽ đồng thời vô hiệu hóa tài khoản</p></div></div>
+       <div class="table-scroll"><table class="data-table"><thead><tr><th>Mã nhân viên</th><th>Họ tên / Chức danh</th><th>Khoa/phòng</th><th>Tài khoản</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="employeeBody"></tbody></table></div></div>
+     </div>
+    </section>
+    <section id="view-users" class="view" hidden>
+     <div class="columns admin-columns">
+      <div class="panel"><div class="panel-head"><div><h3>Tạo tài khoản bổ sung</h3><p>Nhân viên nên được tạo tại mục Quản lý nhân viên để cấp tài khoản tự động</p></div></div>
+       <form id="newUserForm" class="stack"><label>Tên đăng nhập<input id="newUsername" class="control" required placeholder="vd: khth" pattern="[a-z0-9._-]{3,40}"></label>
+        <label>Họ và tên<input id="newFullName" class="control" required placeholder="Nguyễn Văn A"></label>
+        <label>Vai trò<select id="newRole" class="control"><option value="department">Nhân viên khoa/phòng</option><option value="qlcl_manager">Quản lý chất lượng</option></select></label>
+        <label id="newDepartmentGroup">Khoa/phòng<select id="newDepartment" class="control"></select></label>
+        <p class="help-line inline-help">Hệ thống tự sinh mật khẩu tạm thời, chỉ hiển thị một lần và yêu cầu đổi sau đăng nhập.</p>
+        <button type="submit" class="btn btn-primary">+ Tạo tài khoản</button></form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h3>Danh sách tài khoản</h3><p>Có thể khóa/mở tài khoản và cấp lại mật khẩu; không xóa tài khoản lịch sử</p></div></div>
+       <div class="table-scroll"><table class="data-table"><thead><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Vai trò</th><th>Khoa/phòng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersBody"></tbody></table></div></div>
+     </div>
+    </section>
+    <div id="credentialModal" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="credentialTitle">
+     <div class="modal-card"><h3 id="credentialTitle">Tài khoản đã được cấp</h3>
+      <p class="subtle">Mật khẩu tạm thời chỉ hiển thị một lần. Hãy chuyển cho người dùng bằng kênh bảo mật.</p>
+      <label>Tên đăng nhập<input id="issuedUsername" class="control" readonly></label>
+      <label>Mật khẩu tạm thời<input id="issuedPassword" class="control" readonly></label>
+      <p class="help-line inline-help">Người dùng bắt buộc đổi mật khẩu trong lần đăng nhập đầu.</p>
+      <button id="closeCredential" class="btn btn-primary wide" type="button">Đã lưu thông tin, đóng</button>
+     </div>
+    </div>
+    <footer class="footer">© 2027 BV Ngoại khoa 115 Nghệ An · Hệ thống quản lý chỉ số chất lượng <span>Phiên bản thử nghiệm 1.1</span></footer>
    </main>
   </div>
  </div>
