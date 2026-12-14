@@ -3,9 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.2",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "docx": "^9.0.0"
+  },
+  "scripts": {
+    "test:groq": "node --env-file=.env test_groq.mjs"
   }
 }

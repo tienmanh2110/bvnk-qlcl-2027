@@ -3,6 +3,7 @@ import {randomBytes} from 'node:crypto';
 import {db,sql} from '../lib/db.mjs';
 import {requireUser,requireAdmin} from '../lib/auth.mjs';
 import {ok,method,rejectCrossOrigin,dataBody,err,failure} from '../lib/http.mjs';
+import {contactPatch,maskedPhone} from '../lib/recovery.mjs';
 const validCode=v=>/^[A-Z0-9._-]{3,30}$/.test(v);
 function readFields(b){
  const employee_code=String(b.employee_code||'').trim().toUpperCase();
@@ -19,9 +20,10 @@ export default async function handler(req,res){
   if(req.method==='GET'){
    const employees=await sql(`SELECT e.id,e.employee_code,e.full_name,e.job_title,e.department_id,
      e.user_id,e.is_active,e.created_at,d.code AS department_code,d.name AS department_name,
-     u.username,u.role,u.is_active AS account_active,u.must_change_password
+     u.username,u.role,u.is_active AS account_active,u.must_change_password,
+     u.phone_number,u.cccd_last4_hmac IS NOT NULL AS has_cccd
      FROM employees e JOIN departments d ON d.id=e.department_id JOIN app_users u ON u.id=e.user_id ORDER BY e.id DESC`);
-   return ok(res,{employees});
+   return ok(res,{employees:employees.map(e=>({...e,phone_masked:maskedPhone(e.phone_number)}))});
   }
   if(rejectCrossOrigin(req,res))return;
   const b=dataBody(req),action=String(b.action||'');
@@ -37,8 +39,9 @@ export default async function handler(req,res){
     temp_password=randomBytes(21).toString('base64url');
     const hash=await bcrypt.hash(temp_password,12);
     const username=f.employee_code.toLowerCase();
-    const user=(await client.query(`INSERT INTO app_users(username,full_name,password_hash,role,department_id,must_change_password)
-       VALUES($1,$2,$3,'department',$4,TRUE) RETURNING id`,[username,f.full_name,hash,f.department_id])).rows[0];
+    const contact=contactPatch(b);
+    const user=(await client.query(`INSERT INTO app_users(username,full_name,password_hash,role,department_id,must_change_password,phone_number,cccd_last4_hmac)
+       VALUES($1,$2,$3,'department',$4,TRUE,$5,$6) RETURNING id`,[username,f.full_name,hash,f.department_id,contact.phone_number,contact.cccd_last4_hmac])).rows[0];
     employee=(await client.query(`INSERT INTO employees(employee_code,full_name,job_title,department_id,user_id)
        VALUES($1,$2,$3,$4,$5) RETURNING id,employee_code,full_name,user_id`,[f.employee_code,f.full_name,f.job_title||null,f.department_id,user.id])).rows[0];
     event='CREATE_EMPLOYEE';
@@ -52,7 +55,9 @@ export default async function handler(req,res){
       if(!d.rows[0])throw err('Không thể điều chuyển nhân viên tới khoa/phòng ngưng sử dụng',409);
       employee=(await client.query(`UPDATE employees SET full_name=$1,job_title=$2,department_id=$3,updated_at=now()
         WHERE id=$4 RETURNING id,employee_code,full_name,user_id`,[f.full_name,f.job_title||null,f.department_id,id])).rows[0];
-      await client.query('UPDATE app_users SET full_name=$1,department_id=$2,session_version=session_version+1 WHERE id=$3',[f.full_name,f.department_id,e.user_id]);
+      const before=(await client.query('SELECT phone_number,cccd_last4_hmac FROM app_users WHERE id=$1 FOR UPDATE',[e.user_id])).rows[0];
+      const contact=contactPatch(b,before);
+      await client.query(`UPDATE app_users SET full_name=$1,department_id=$2,phone_number=$4,cccd_last4_hmac=$5,session_version=session_version+1 WHERE id=$3`,[f.full_name,f.department_id,e.user_id,contact.phone_number,contact.cccd_last4_hmac]);
       event='UPDATE_EMPLOYEE';
     }else{
       if(typeof b.is_active!=='boolean')throw err('Trạng thái không hợp lệ');

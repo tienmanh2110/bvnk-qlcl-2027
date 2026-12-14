@@ -6,12 +6,36 @@
  <meta name="color-scheme" content="light">
  <meta name="robots" content="noindex,nofollow">
  <title>BVNK · Quản lý chỉ số chất lượng 2027</title>
- <link rel="stylesheet" href="/assets/style.css">
+ <link rel="stylesheet" href="/assets/style.css?v=2.5.5">
+ <link rel="stylesheet" href="/assets/month_excel.css?v=2.0">
 </head>
 <body>
+ <svg class="bvnk-icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+  <symbol id="bvnk-icon-medical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="bvnk-icon-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.4"/><rect x="14" y="3" width="7" height="5" rx="1.4"/><rect x="14" y="11" width="7" height="10" rx="1.4"/><rect x="3" y="14" width="8" height="7" rx="1.4"/></symbol>
+  <symbol id="bvnk-icon-clipboard-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5.5V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v1.5"/><path d="M9 12h6M9 16h3"/><path d="m15 17 4-4 2 2-4 4-3 1z"/></symbol>
+  <symbol id="bvnk-icon-file-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2.5V9h7"/><path d="m8.5 15 2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="bvnk-icon-chart-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-8h4v8M2 21.5h20"/></symbol>
+  <symbol id="bvnk-icon-hospital" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="16" rx="1.5"/><path d="M10 6V3h4v3M12 9v6M9 12h6M9 22v-4h6v4"/></symbol>
+  <symbol id="bvnk-icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-3A4.5 4.5 0 0 0 4 18.5V20"/><circle cx="10" cy="7" r="3.2"/><path d="M18 14.5a4 4 0 0 1 2 3.5V20h2M16 4.3a3.2 3.2 0 0 1 0 5.8"/></symbol>
+  <symbol id="bvnk-icon-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 5v6c0 5-3.4 8.5-8 11-4.6-2.5-8-6-8-11V5z"/><path d="m8.5 12 2.5 2.5 4.7-5"/></symbol>
+  <symbol id="bvnk-icon-panel-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M13 9h5M13 13h5"/></symbol>
+  <symbol id="bvnk-icon-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></symbol>
+  <symbol id="bvnk-icon-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M14 16 18 12l-4-4M18 12H9"/></symbol>
+  <symbol id="bvnk-icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="bvnk-icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L3 9"/><path d="M3 4v5h5M4 13a8 8 0 0 0 14 5l3-3"/><path d="M16 15h5v5"/></symbol>
+  <symbol id="bvnk-icon-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h13l3 3v14H4z"/><path d="M7 3.5v6h9v-6M7.5 20.5v-8h9v8"/></symbol>
+  <symbol id="bvnk-icon-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-7 18-3.5-7.5L3 10z"/><path d="m10.5 13.5 10.5-10.5"/></symbol>
+  <symbol id="bvnk-icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="bvnk-icon-calendar-month" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3"/></symbol>
+  <symbol id="bvnk-icon-calendar-quarter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M9 13v5M15 13v5"/></symbol>
+  <symbol id="bvnk-icon-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="bvnk-icon-calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/></symbol>
+  <symbol id="bvnk-icon-chart-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m6.5 15 4-4 3 2.5 4.5-6"/><circle cx="18" cy="7.5" r="1"/></symbol>
+ </svg>
  <div id="loginScreen" class="auth-screen" hidden>
    <div class="login-card">
-     <div class="login-brand"><span class="brand-logo brand-logo-lg">✚</span><span><strong>BVNK <em>QLCL</em></strong><small>QUẢN LÝ CHẤT LƯỢNG 2027</small></span></div>
+     <div class="login-brand"><span class="brand-logo brand-logo-lg"><svg class="ui-icon brand-medical-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-medical"></use></svg></span><span><strong>BVNK <em>QLCL</em></strong><small>QUẢN LÝ CHẤT LƯỢNG </small></span></div>
      <h1>Đăng nhập hệ thống</h1>
      <p class="subtle">Hệ thống theo dõi chỉ số chất lượng bệnh viện</p>
      <form id="loginForm" autocomplete="on">
@@ -19,14 +43,38 @@
        <label>Mật khẩu<input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="Nhập mật khẩu"></label>
        <button class="btn btn-primary wide" type="submit">Đăng nhập →</button>
      </form>
+     <div class="auth-secondary"><button class="link-action" type="button" id="forgotOpen">Quên mật khẩu?</button></div>
      <div class="login-footer">BV Ngoại khoa 115 Nghệ An · Dành cho người được phân quyền</div>
      <p class="small-note">Lần đầu thiết lập? <a href="/setup.html">Tạo tài khoản quản trị</a></p>
    </div>
  </div>
 
+ <div id="forgotScreen" class="auth-screen" hidden>
+  <div class="login-card">
+   <div class="login-brand"><span class="brand-logo brand-logo-lg"><svg class="ui-icon brand-medical-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#bvnk-icon-medical"></use></svg></span><span><strong>BVNK <em>QLCL</em></strong><small>KHÔI PHỤC TÀI KHOẢN</small></span></div>
+   <h1>Quên mật khẩu</h1>
+   <p class="subtle">Bước 1: Xác minh bằng 4 số cuối SĐT hoặc CCCD đã đăng ký. Bước 2: Tự đặt mật khẩu mới sau khi xác minh thành công.</p>
+   <form id="forgotForm" autocomplete="off">
+    <label>Tên đăng nhập<input id="forgotUsername" name="forgot_username" maxlength="40" required autocomplete="username" placeholder="Ví dụ: nv001"></label>
+    <label>Chọn thông tin xác minh<select id="forgotMethod" required><option value="phone">4 số cuối số điện thoại</option><option value="cccd">4 số cuối CCCD</option></select></label>
+    <label>4 số cuối<input id="forgotLast4" name="forgot_last4" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Nhập 4 chữ số"></label>
+    <button class="btn btn-primary wide" type="submit">Xác minh thông tin</button>
+   </form>
+   <form id="forgotResetForm" autocomplete="off" hidden>
+    <div class="recovery-verified">✓ Đã xác minh tài khoản <strong id="forgotVerifiedAccount"></strong>. Mã xác minh có hiệu lực trong 5 phút.</div>
+    <label>Mật khẩu mới<input id="forgotNewPassword" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required placeholder="Tối thiểu 12 ký tự"></label>
+    <label>Nhập lại mật khẩu mới<input id="forgotConfirmPassword" name="confirm_password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required placeholder="Nhập lại mật khẩu mới"></label>
+    <button class="btn btn-primary wide" type="submit">Đổi mật khẩu và đăng nhập lại</button>
+    <button class="link-action" id="forgotRetry" type="button">← Xác minh lại</button>
+   </form>
+   <p id="forgotFeedback" class="recovery-notice" role="status" aria-live="polite" hidden></p>
+   <div class="auth-secondary"><button class="link-action" id="forgotBack" type="button">← Quay lại đăng nhập</button></div>
+  </div>
+ </div>
+
  <div id="changePasswordScreen" class="auth-screen" hidden>
   <div class="login-card">
-   <div class="login-brand"><span class="brand-logo brand-logo-lg">✚</span><span><strong>BVNK <em>QLCL</em></strong><small>BẢO MẬT TÀI KHOẢN</small></span></div>
+   <div class="login-brand"><span class="brand-logo brand-logo-lg"><svg class="ui-icon brand-medical-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-medical"></use></svg></span><span><strong>BVNK <em>QLCL</em></strong><small>BẢO MẬT TÀI KHOẢN</small></span></div>
    <h1>Đổi mật khẩu bắt buộc</h1>
    <p class="subtle">Tài khoản mới hoặc vừa được cấp lại mật khẩu. Hãy đổi trước khi sử dụng hệ thống.</p>
    <form id="changePasswordForm">
@@ -40,38 +88,110 @@
  </div>
  <div id="app" class="app" hidden>
   <aside class="sidebar" id="sidebar">
-   <div class="brand" id="brand"><span class="brand-logo">✚</span><span class="brand-text"><strong>BVNK <em>QLCL</em></strong><small>CHỈ SỐ CHẤT LƯỢNG 2027</small></span></div>
+   <div class="brand" id="brand"><span class="brand-logo"><svg class="ui-icon brand-medical-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-medical"></use></svg></span><span class="brand-text"><strong>BVNK <em>QLCL</em></strong><small>CHỈ SỐ CHẤT LƯỢNG </small></span></div>
    <div class="nav-label">QUẢN LÝ CHUNG</div>
    <nav id="nav" class="nav">
-    <button class="nav-link active" data-view="dashboard" type="button"><span class="nav-ico">◫</span><span class="nav-text">Tổng quan</span></button>
-    <button class="nav-link" data-view="entry" type="button"><span class="nav-ico">▤</span><span class="nav-text">Nhập báo cáo</span></button>
-    <button class="nav-link" data-view="history" type="button"><span class="nav-ico">▦</span><span class="nav-text">Báo cáo đã nhập</span></button>
-    <button class="nav-link" data-view="annual" type="button"><span class="nav-ico">▥</span><span class="nav-text">Tổng hợp năm</span></button>
-    <button class="nav-link" data-view="departments" id="departmentNav" hidden><span class="nav-ico">▧</span><span class="nav-text">Quản lý khoa/phòng</span></button>
-    <button class="nav-link" data-view="employees" id="employeeNav" hidden><span class="nav-ico">♧</span><span class="nav-text">Quản lý nhân viên</span></button>
-    <button class="nav-link" data-view="users" type="button" id="userNav" hidden><span class="nav-ico">♙</span><span class="nav-text">Tài khoản & phân quyền</span></button>
+    <button title="Tổng quan" class="nav-link active" data-view="dashboard" type="button"><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-dashboard"></use></svg></span><span class="nav-text">Tổng quan</span></button>
+    <button title="Nhập báo cáo" class="nav-link" data-view="entry" type="button"><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-clipboard-edit"></use></svg></span><span class="nav-text">Nhập báo cáo</span></button>
+    <button title="Báo cáo đã nhập" class="nav-link" data-view="history" type="button"><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-file-check"></use></svg></span><span class="nav-text">Báo cáo đã nhập</span></button>
+    <button title="Tổng hợp năm" class="nav-link" data-view="annual" type="button"><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-chart-columns"></use></svg></span><span class="nav-text">Tổng hợp năm</span></button>
+    <button title="Quản lý khoa/phòng" class="nav-link" data-view="departments" id="departmentNav" hidden><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-hospital"></use></svg></span><span class="nav-text">Quản lý khoa/phòng</span></button>
+    <button title="Quản lý nhân viên" class="nav-link" data-view="employees" id="employeeNav" hidden><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-users"></use></svg></span><span class="nav-text">Quản lý nhân viên</span></button>
+    <button title="Tài khoản & phân quyền" class="nav-link" data-view="users" type="button" id="userNav" hidden><span class="nav-ico"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-shield-check"></use></svg></span><span class="nav-text">Tài khoản & phân quyền</span></button>
    </nav>
-   <div class="sidebar-bottom"><div class="sidebar-tip"><span>●</span> DỮ LIỆU BÁO CÁO 2027</div><button id="sideCollapse" class="collapse-btn" type="button">☰ <span class="nav-text">Thu gọn menu</span></button></div>
+   <div class="sidebar-bottom"><div class="sidebar-tip"><span>●</span> DỮ LIỆU BÁO CÁO </div><button id="sideCollapse" class="collapse-btn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-panel-left"></use></svg><span class="nav-text">Thu gọn menu</span></button></div>
   </aside>
   <div id="mobileOverlay" class="mobile-overlay" hidden></div>
   <div class="app-content">
-   <header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn" type="button" aria-label="Đóng mở menu">☰</button><div class="breadcrumbs">QUẢN LÝ CHẤT LƯỢNG <span>/</span> <b id="pageCrumb">Tổng quan</b></div></div><div class="top-right"><span class="year-pill">● NĂM 2027</span><div class="who"><span id="userAvatar" class="avatar">A</span><span><strong id="userName">Quản trị viên</strong><small id="userRole">Admin</small></span></div><button class="icon-btn exit" id="logoutBtn" type="button" title="Đăng xuất">⇥</button></div></header>
+   <header class="topbar"><div class="top-left"><button id="menuToggle" class="icon-btn" type="button" aria-label="Mở hoặc thu gọn menu" title="Mở/thu gọn menu"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-panel-left"></use></svg></button><div class="breadcrumbs">QUẢN LÝ CHẤT LƯỢNG <span>/</span> <b id="pageCrumb">Tổng quan</b></div></div><div class="top-right"><span class="year-pill" id="yearPill">● NĂM</span><button class="btn btn-outline btn-profile" type="button" id="profileOpen">Hồ sơ của tôi</button><div class="who"><span id="userAvatar" class="avatar">A</span><span><strong id="userName">Quản trị viên</strong><small id="userRole">Admin</small></span></div><button class="icon-btn exit" id="logoutBtn" type="button" title="Đăng xuất" aria-label="Đăng xuất"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-logout"></use></svg></button></div></header>
    <main class="main">
-    <div class="page-title"><div><div class="eyebrow" id="pageEyebrow">CHỈ SỐ CHẤT LƯỢNG</div><h1 id="pageTitle">Tổng quan hệ thống</h1><p id="pageSubtitle">Theo dõi tiến độ nhập liệu các khoa/phòng</p></div><div class="title-actions"><label class="sr-only" for="year">Năm</label><select id="year" class="control"><option value="2027">Năm 2027</option><option value="2028">Năm 2028</option><option value="2026">Năm 2026</option></select><label class="sr-only" for="month">Tháng</label><select id="month" class="control"></select></div></div>
+    <div class="page-title"><div><div class="eyebrow" id="pageEyebrow">CHỈ SỐ CHẤT LƯỢNG</div><h1 id="pageTitle">Tổng quan hệ thống</h1><p id="pageSubtitle">Theo dõi tiến độ nhập liệu các khoa/phòng</p></div><div class="title-actions"><label class="sr-only" for="year">Năm</label><select id="year" class="control"><option value="2026">Năm 2026</option><option value="2027">Năm 2027</option><option value="2028">Năm 2028</option></select><label class="sr-only" id="periodLabel" for="month">Tháng</label><select id="month" class="control"></select></div></div>
     <section id="view-dashboard" class="view">
-     <div class="hero"><div><span class="hero-chip">HỆ THỐNG BÁO CÁO QLCL</span><h2>Chất lượng được đo lường.<br>Hiệu quả được nâng cao.</h2><p>Quản lý tập trung chỉ số theo từng khoa/phòng và kỳ báo cáo.</p></div><div class="hero-art"><span>27</span><small>QUALITY<br>MANAGEMENT</small></div></div>
-     <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Khoa/phòng phụ trách</div><div id="kpiDepartments" class="kpi-num">—</div><div class="kpi-desc">Có chỉ số báo cáo theo tháng</div></div><div class="kpi-card"><div class="kpi-label">Đã gửi báo cáo</div><div id="kpiSubmitted" class="kpi-num">—</div><div class="kpi-desc">Đã gửi hoặc đã phê duyệt</div></div><div class="kpi-card"><div class="kpi-label">Đang thực hiện</div><div id="kpiDraft" class="kpi-num">—</div><div class="kpi-desc">Đã lưu bản nháp</div></div><div class="kpi-card"><div class="kpi-label">Tỷ lệ dữ liệu đã nhập</div><div id="kpiPercent" class="kpi-num">—</div><div class="kpi-desc">Tính theo số ô cần nhập</div></div></div>
-     <div class="panel"><div class="panel-head"><div><h3>Tiến độ nhập báo cáo theo khoa/phòng</h3><p id="dashboardPeriodText">Dữ liệu tháng —</p></div><span class="tag tag-blue">Cập nhật từ Neon</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Đơn vị phụ trách</th><th>Dữ liệu đã nhập</th><th>Tiến độ</th><th>Trạng thái</th><th></th></tr></thead><tbody id="progressBody"><tr><td colspan="5" class="empty">Đang tải dữ liệu...</td></tr></tbody></table></div></div>
+     <div class="hero"><div><span class="hero-chip">HỆ THỐNG BÁO CÁO QLCL</span><h2>Chất lượng được đo lường.<br>Hiệu quả được nâng cao.</h2><p>Quản lý tập trung chỉ số theo từng khoa/phòng và kỳ báo cáo.</p></div><div class="hero-art"><span>115</span><small>QUALITY<br>MANAGEMENT</small></div></div>
+     <div class="kpi-grid"><div class="kpi-card"><div class="kpi-label">Khoa/phòng phụ trách</div><div id="kpiDepartments" class="kpi-num">—</div><div class="kpi-desc" id="dashboardDepartmentDesc">Có chỉ số báo cáo theo tháng</div></div><div class="kpi-card"><div class="kpi-label">Đã gửi báo cáo</div><div id="kpiSubmitted" class="kpi-num">—</div><div class="kpi-desc" id="dashboardSubmittedDesc">Đã gửi hoặc đã phê duyệt</div></div><div class="kpi-card"><div class="kpi-label">Đang thực hiện</div><div id="kpiDraft" class="kpi-num">—</div><div class="kpi-desc">Đã lưu bản nháp</div></div><div class="kpi-card"><div class="kpi-label" id="dashboardPercentLabel">Tỷ lệ dữ liệu đã nhập</div><div id="kpiPercent" class="kpi-num">—</div><div class="kpi-desc" id="dashboardPercentDesc">Tính theo số ô cần nhập</div></div></div>
+     <div class="panel"><div class="panel-head"><div><h3>Tiến độ nhập báo cáo theo khoa/phòng</h3><p id="dashboardPeriodText">Dữ liệu tháng —</p><p id="dashboardScopeNote" style="max-width:760px;line-height:1.6;margin-top:6px"></p></div><span class="tag tag-blue">Cập nhật từ Neon</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Đơn vị phụ trách</th><th>Dữ liệu đã nhập</th><th>Tiến độ</th><th>Trạng thái</th><th></th></tr></thead><tbody id="progressBody"><tr><td colspan="5" class="empty">Đang tải dữ liệu...</td></tr></tbody></table></div></div>
     </section>
     <section id="view-entry" class="view" hidden>
-      <div class="panel panel-controls"><div class="panel-head"><div><h3>Nhập dữ liệu chỉ số chất lượng</h3><p>Lưu bản nháp hoặc gửi báo cáo sau khi hoàn thành</p></div><span id="reportState" class="tag tag-muted">Chưa có báo cáo</span></div><div class="filters"><label>Đơn vị phụ trách<select id="entryDepartment" class="control"></select></label><label>Chu kỳ<select id="entryCycle" class="control"><option value="MONTH">Hằng tháng</option><option value="YEAR">Theo năm</option></select></label><button class="btn btn-outline" id="reloadEntry" type="button">↻ Tải lại</button></div></div>
+      <div class="panel panel-controls"><div class="panel-head"><div><h3>Nhập dữ liệu chỉ số chất lượng</h3><p>Lưu bản nháp hoặc gửi báo cáo sau khi hoàn thành</p></div><span id="reportState" class="tag tag-muted">Chưa có báo cáo</span></div><div class="filters"><label>Đơn vị phụ trách<select id="entryDepartment" class="control"></select></label><label>Chu kỳ<select id="entryCycle" class="control"><option value="MONTH">Hằng tháng</option><option value="QUARTER">Theo quý</option><option value="YEAR">Theo năm</option></select></label><button class="btn btn-outline" id="reloadEntry" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-refresh"></use></svg> Tải lại</button></div></div>
+      <div id="entryExcelToolbar" class="entry-excel-bar" hidden>
+       <button id="downloadEntryExcel" class="btn btn-outline" type="button" title="Tải mẫu Excel gồm toàn bộ chỉ số tháng và 12 tháng của khoa/phòng">↓ Tải Excel mẫu cả năm</button>
+       <button id="importEntryExcel" class="btn btn-primary" type="button" title="Import một file Excel có thể chứa số liệu của nhiều tháng">↑ Import Excel (.xlsx)</button>
+       <input id="entryExcelFile" class="sr-only" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="Chọn tệp Excel nhập nhiều tháng">
+       <span id="entryExcelHint" class="entry-excel-hint" role="status">Tải một mẫu cho cả năm; tháng trống được bỏ qua.</span>
+      </div>
       <div id="entryContent" class="entry-content"><div class="empty-state">Chọn kỳ và khoa/phòng để nhập dữ liệu.</div></div>
-      <div id="entryActions" class="action-bar" hidden><span id="entryCounter">0/0 ô đã nhập</span><div><button class="btn btn-outline" id="reopenBtn" type="button" hidden>Mở lại báo cáo</button><button class="btn btn-outline" id="saveBtn" type="button">Lưu bản nháp</button><button class="btn btn-primary" id="submitBtn" type="button">Gửi báo cáo ✓</button></div></div>
+      <div id="entryActions" class="action-bar" hidden><span id="entryCounter">0/0 ô đã nhập</span><div><button id="saveImportedMonths" class="btn btn-outline" type="button" hidden>Lưu tất cả tháng</button><button class="btn btn-outline" id="reopenBtn" type="button" hidden>Mở lại báo cáo</button><button class="btn btn-outline" id="saveBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-save"></use></svg> Lưu bản nháp</button><button class="btn btn-primary" id="submitBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-send"></use></svg> Gửi báo cáo</button></div></div>
     </section>
     <section id="view-history" class="view" hidden>
       <div class="panel"><div class="panel-head"><div><h3>Báo cáo đã nhập</h3><p>Kiểm tra tình trạng các kỳ báo cáo trong năm</p></div></div><div class="filters"><label>Đơn vị phụ trách<select id="historyDepartment" class="control"></select></label></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Kỳ báo cáo</th><th>Ngày cập nhật</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
     </section>
-    <section id="view-annual" class="view" hidden><div class="panel"><div class="panel-head"><div><h3>Bảng tổng hợp chỉ số chất lượng</h3><p>12 tháng và 4 quý; chưa tự đánh giá khi chưa cấu hình mục tiêu</p></div><button id="exportCsv" class="btn btn-outline" type="button">↓ Xuất CSV</button></div><div class="filters"><label>Đơn vị phụ trách<select id="annualDepartment" class="control"></select></label></div><div class="table-scroll annual-scroll"><table class="data-table annual-table"><thead><tr><th>Chỉ số / Khoa</th><th>Trường dữ liệu</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Giá trị năm</th><th>Mục tiêu</th><th>Đánh giá</th></tr></thead><tbody id="annualBody"></tbody></table></div><div class="help-line">Quý để trống khi chỉ số chưa có quy tắc tính được phê duyệt. Không tính trung bình tỷ lệ một cách tùy ý.</div></div></section>
+    <section id="view-annual" class="view" hidden><div class="panel"><div class="panel-head"><div><h3>Bảng tổng hợp chỉ số chất lượng</h3><p>Với chỉ số tháng, quý = trung bình đủ 3 tháng; riêng chỉ số 7 và 8 của CSKH, Q1–Q4 là số liệu nhập trực tiếp. Giá trị năm = trung bình đủ 4 quý. Mỗi chỉ số có một mục tiêu; đa số chỉ số ưu tiên đánh giá theo Toàn viện, riêng chỉ số 7 và 8 áp dụng mục tiêu chung cho tất cả khoa/phòng.</p></div><div class="annual-head-actions"><button id="targetSettings" class="btn btn-outline" type="button" hidden>⚙ Cấu hình mục tiêu</button><button id="exportCsv" class="btn btn-outline" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-download"></use></svg> Xuất Excel (.xlsx)</button></div></div><div class="filters"><label>Đơn vị phụ trách<select id="annualDepartment" class="control"></select></label></div><div class="table-scroll annual-scroll"><table class="data-table annual-table"><thead><tr id="annualHead"><th>Chỉ số / Khoa</th><th>Trường dữ liệu</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th><th>T10</th><th>T11</th><th>T12</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Giá trị năm</th><th>Mục tiêu</th><th>Đánh giá tự động</th></tr></thead><tbody id="annualBody"></tbody></table></div><div class="help-line">Với chỉ số tháng, quý được tính khi đủ 3 tháng; riêng chỉ số 7 và 8 của CSKH, các quý là số liệu nhập trực tiếp. Giá trị năm chỉ tính khi đủ 4 quý. Các chỉ số thông thường đánh giá theo một hạng mục (ưu tiên Toàn viện), các khoa/phòng còn lại chỉ tham khảo; riêng chỉ số 7 và 8 dùng một mục tiêu chung để đánh giá tất cả khoa/phòng trong chỉ số. Mục tiêu tạm tính theo trung bình các quý đã đủ dữ liệu (1–4 quý), tự cập nhật khi có quý mới; quý thiếu dữ liệu được bỏ qua, không tính là 0. Nếu mục tiêu bằng 0, hệ thống hiển thị chênh lệch tuyệt đối thay vì phần trăm. Số liệu hiển thị theo đơn vị từng chỉ số; làm tròn 2 chữ số thập phân, riêng chỉ số 1 hiển thị số nguyên.</div></div>
+      <section class="panel annual-ai-panel" id="annualAiPanel">
+       <div class="panel-head"><div><h3>AI đánh giá tự động chỉ số chất lượng</h3><p>AI chỉ đánh giá các chỉ số thuộc bảng tổng hợp của đơn vị đang chọn ở mục “Đơn vị phụ trách”; không phân tích báo cáo của các đơn vị khác.</p></div><div class="annual-head-actions"><button id="annualAiAnalyze" class="btn btn-primary" type="button">✦ AI đánh giá tự động</button></div></div>
+       <div class="annual-ai-body">
+        <p id="annualAiStatus" class="annual-ai-status" role="status">Chưa đánh giá AI. Chọn đơn vị phụ trách, kiểm tra bảng số liệu rồi bấm “AI đánh giá tự động”. Nhận xét sẽ hiển thị ngay trong cột “Đánh giá tự động”.</p>
+        <p class="annual-ai-note">Phạm vi đánh giá được xác định theo đơn vị phụ trách đang chọn. Ví dụ: chọn Phòng Kế hoạch tổng hợp thì AI chỉ xử lý các chỉ số thuộc bảng tổng hợp của Phòng Kế hoạch tổng hợp (ví dụ chỉ số 1–6) và các dòng hạng mục nằm trong chính bảng đó. Nhận xét phải nêu số liệu, xu hướng, mức độ đạt mục tiêu và đề xuất phù hợp; không tự suy đoán nguyên nhân.</p>
+       </div>
+      </section>
+      <!-- Dashboard tích hợp ngay dưới bảng tổng hợp năm; không thêm API hay bảng SQL. -->
+      <div class="annual-analytics" id="annualAnalytics">
+       <div class="annual-analytics-heading">
+        <div><span class="eyebrow">TRỰC QUAN HÓA CHỈ SỐ</span><h2>Dashboard &amp; biểu đồ xu hướng</h2><p>Phân tích theo tháng và quý; so sánh tất cả khoa/hạng mục trong cùng một chỉ số.</p></div>
+        <span class="annual-analytics-badge" id="annualAnalyticsYear">Năm 2027</span>
+       </div>
+       <div class="panel annual-chart-controls">
+        <div class="annual-chart-filters">
+         <label>Chỉ số<select id="annualChartIndicator" class="control" aria-label="Chọn chỉ số để xem biểu đồ"></select></label>
+         <label>Khoa / hạng mục<select id="annualChartItem" class="control" aria-label="Chọn khoa hoặc hạng mục"></select></label>
+         <label>Trường dữ liệu<select id="annualChartField" class="control" aria-label="Chọn trường dữ liệu"></select></label>
+
+        </div>
+        <div class="annual-chart-display-options">
+         <label class="annual-target-toggle" for="annualShowTargets">
+          <input id="annualShowTargets" type="checkbox" checked>
+          <span>Hiển thị đường mục tiêu</span>
+         </label>
+         <span class="annual-target-toggle-note">Bật để hiện, bỏ tích để ẩn đường mục tiêu trên cả biểu đồ tháng và quý.</span>
+        </div>
+        <p class="annual-chart-context" id="annualChartContext">Chọn chỉ số để xem biến động.</p>
+       </div>
+       <div class="annual-stat-grid" aria-live="polite">
+        <div class="annual-stat-card"><span class="annual-stat-title" id="annualStatMonthsLabel"><svg class="ui-icon stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-calendar-month"></use></svg>Tháng có dữ liệu</span><strong id="annualStatMonths">—</strong><span class="annual-stat-desc" id="annualStatMonthsDesc">Trên tổng 12 tháng</span></div>
+        <div class="annual-stat-card"><span class="annual-stat-title" id="annualStatQuartersLabel"><svg class="ui-icon stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-calendar-quarter"></use></svg>Quý đã tính</span><strong id="annualStatQuarters">—</strong><span class="annual-stat-desc" id="annualStatQuartersDesc">Mỗi quý yêu cầu đủ 3 tháng</span></div>
+        <div class="annual-stat-card"><span class="annual-stat-title"><svg class="ui-icon stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-activity"></use></svg><span id="annualStatLatestLabel">Kỳ gần nhất có số liệu</span></span><strong id="annualStatLatest">—</strong><span class="annual-stat-desc" id="annualStatLatestNote">Chưa có dữ liệu</span></div>
+        <div class="annual-stat-card"><span class="annual-stat-title"><svg class="ui-icon stat-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-calculator"></use></svg><span id="annualStatYearLabel">Giá trị năm</span></span><strong id="annualStatYear">—</strong><span class="annual-stat-desc" id="annualStatYearNote">Cần đủ 4 quý</span></div>
+       </div>
+       <div id="annualChartHelp" class="annual-chart-compare-help" hidden>Đang xem nhiều khoa/hạng mục: biểu đồ được mở rộng chiều ngang để hiển thị đầy đủ cột, đường và nhãn số liệu. Có thể kéo thanh cuộn ngang trong từng biểu đồ.</div>
+       <div class="annual-charts-grid" id="annualChartsGrid">
+        <div class="annual-chart-legend" id="annualChartLegend" role="list" aria-label="Chú giải màu khoa/phòng" hidden></div>
+        <article class="panel annual-chart-panel">
+         <header class="annual-chart-header">
+          <div class="annual-chart-description"><h3><svg class="ui-icon chart-title-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-chart-columns"></use></svg>Biểu đồ theo tháng</h3><p>Hiển thị số liệu tháng và đường mục tiêu nét đứt; tháng trống không phải 0.</p></div>
+          <div class="annual-chart-header-actions">
+           <span id="annualMonthBadge" class="annual-chart-counter">0/12 tháng</span>
+           <label class="annual-chart-type-control" for="annualMonthChartType">Dạng biểu đồ
+            <select id="annualMonthChartType" class="control" aria-label="Chọn dạng biểu đồ theo tháng"><option value="bar">Biểu đồ cột</option><option value="line">Biểu đồ đường</option></select>
+           </label>
+          </div>
+         </header>
+         <div id="annualMonthlyChart" class="annual-chart-canvas" role="img" aria-label="Biểu đồ các tháng có dữ liệu"></div>
+        </article>
+        <article class="panel annual-chart-panel">
+         <header class="annual-chart-header">
+          <div class="annual-chart-description"><h3><svg class="ui-icon chart-title-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-chart-line"></use></svg>Biểu đồ theo quý</h3><p>Hiển thị số liệu quý nhập trực tiếp hoặc trung bình 3 tháng, cùng đường mục tiêu nét đứt.</p></div>
+          <div class="annual-chart-header-actions">
+           <span id="annualQuarterBadge" class="annual-chart-counter">0/4 quý</span>
+           <label class="annual-chart-type-control" for="annualQuarterChartType">Dạng biểu đồ
+            <select id="annualQuarterChartType" class="control" aria-label="Chọn dạng biểu đồ theo quý"><option value="bar">Biểu đồ cột</option><option value="line">Biểu đồ đường</option></select>
+           </label>
+          </div>
+         </header>
+         <div id="annualQuarterlyChart" class="annual-chart-canvas" role="img" aria-label="Biểu đồ quý đủ ba tháng"></div>
+        </article>
+       </div>
+       <div class="annual-chart-footnote">Mỗi biểu đồ tháng/quý có bộ chọn dạng cột hoặc đường độc lập. Đường nét đứt thể hiện mục tiêu đã cấu hình; mục tiêu dạng khoảng hiển thị hai ngưỡng và vùng mục tiêu. Khi chọn “Tất cả khoa / hạng mục”, mỗi khoa có màu dữ liệu; mục tiêu chung của chỉ số 7 và 8 chỉ vẽ một đường nét đứt màu đỏ mảnh. Giá trị mục tiêu được ghi ở cuối đường. Biểu đồ tự cập nhật khi thay đổi năm, đơn vị phụ trách, chỉ số, khoa/hạng mục hoặc sau khi lưu cấu hình mục tiêu. Tháng/quý thiếu số liệu sẽ bỏ trống, không quy thành 0 và không nối đường qua kỳ bị thiếu. Giá trị năm chỉ hiển thị khi tính đủ 4 quý. Mỗi biểu đồ chỉ thể hiện một trường dữ liệu để tránh trộn các đơn vị đo khác nhau.</div>
+      </div>
+     </section>
     <section id="view-departments" class="view" hidden>
       <div class="columns admin-columns">
        <div class="panel"><div class="panel-head"><div><h3 id="departmentFormTitle">Thêm khoa/phòng</h3><p>Mã đơn vị không thay đổi sau khi tạo</p></div></div>
@@ -79,7 +199,7 @@
          <input type="hidden" id="editDepartmentId">
          <label>Mã đơn vị<input id="departmentCode" class="control" maxlength="30" required placeholder="VD: GMHS"></label>
          <label>Tên khoa/phòng<input id="departmentName" class="control" maxlength="150" required placeholder="Khoa Gây mê hồi sức"></label>
-         <div class="form-buttons"><button class="btn btn-primary" id="saveDepartmentBtn" type="submit">+ Lưu khoa/phòng</button><button class="btn btn-outline" id="cancelDepartmentEdit" type="button" hidden>Hủy sửa</button></div>
+         <div class="form-buttons"><button class="btn btn-primary" id="saveDepartmentBtn" type="submit"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-plus"></use></svg> Lưu khoa/phòng</button><button class="btn btn-outline" id="cancelDepartmentEdit" type="button" hidden>Hủy sửa</button></div>
         </form></div>
        <div class="panel"><div class="panel-head"><div><h3>Danh mục khoa/phòng</h3><p>Khóa đơn vị không xóa dữ liệu lịch sử</p></div></div>
         <div class="table-scroll"><table class="data-table"><thead><tr><th>Mã / Tên đơn vị</th><th>Nhân viên</th><th>Tài khoản</th><th>Chỉ số</th><th>Báo cáo</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="departmentBody"></tbody></table></div></div>
@@ -93,8 +213,11 @@
         <label>Mã nhân viên<input id="employeeCode" class="control" maxlength="30" required placeholder="VD: NV001"></label>
         <label>Họ và tên<input id="employeeName" class="control" maxlength="120" required placeholder="Họ và tên nhân viên"></label>
         <label>Chức danh (không bắt buộc)<input id="employeeTitle" class="control" maxlength="120" placeholder="Nhân viên phụ trách báo cáo"></label>
+        <label>Số điện thoại (không bắt buộc)<input id="employeePhone" class="control" type="tel" inputmode="tel" maxlength="16" placeholder="VD: 0912345678"></label>
+        <label>CCCD (không bắt buộc)<input id="employeeCccd" class="control" type="text" inputmode="numeric" maxlength="12" placeholder="12 số; bỏ trống giữ nguyên khi sửa"></label>
+        <div class="recovery-inline"><label><input type="checkbox" id="employeeClearPhone"> Xóa số điện thoại đã lưu</label><label><input type="checkbox" id="employeeClearCccd"> Xóa CCCD đã lưu</label></div>
         <label>Khoa/phòng<select id="employeeDepartment" class="control" required></select></label>
-        <div class="form-buttons"><button class="btn btn-primary" type="submit">+ Lưu nhân viên</button><button class="btn btn-outline" id="cancelEmployeeEdit" type="button" hidden>Hủy sửa</button></div>
+        <div class="form-buttons"><button class="btn btn-primary" type="submit"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-plus"></use></svg> Lưu nhân viên</button><button class="btn btn-outline" id="cancelEmployeeEdit" type="button" hidden>Hủy sửa</button></div>
        </form></div>
       <div class="panel"><div class="panel-head"><div><h3>Hồ sơ nhân viên</h3><p>Khóa nhân viên sẽ đồng thời vô hiệu hóa tài khoản</p></div></div>
        <div class="table-scroll"><table class="data-table"><thead><tr><th>Mã nhân viên</th><th>Họ tên / Chức danh</th><th>Khoa/phòng</th><th>Tài khoản</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="employeeBody"></tbody></table></div></div>
@@ -105,15 +228,48 @@
       <div class="panel"><div class="panel-head"><div><h3>Tạo tài khoản bổ sung</h3><p>Nhân viên nên được tạo tại mục Quản lý nhân viên để cấp tài khoản tự động</p></div></div>
        <form id="newUserForm" class="stack"><label>Tên đăng nhập<input id="newUsername" class="control" required placeholder="vd: khth" pattern="[a-z0-9._-]{3,40}"></label>
         <label>Họ và tên<input id="newFullName" class="control" required placeholder="Nguyễn Văn A"></label>
+        <label>Số điện thoại (không bắt buộc)<input id="newPhone" class="control" type="tel" inputmode="tel" maxlength="16" placeholder="VD: 0912345678"></label>
+        <label>CCCD (không bắt buộc)<input id="newCccd" class="control" type="text" inputmode="numeric" maxlength="12" placeholder="12 chữ số"></label>
         <label>Vai trò<select id="newRole" class="control"><option value="department">Nhân viên khoa/phòng</option><option value="qlcl_manager">Quản lý chất lượng</option></select></label>
         <label id="newDepartmentGroup">Khoa/phòng<select id="newDepartment" class="control"></select></label>
         <p class="help-line inline-help">Hệ thống tự sinh mật khẩu tạm thời, chỉ hiển thị một lần và yêu cầu đổi sau đăng nhập.</p>
-        <button type="submit" class="btn btn-primary">+ Tạo tài khoản</button></form>
+        <button type="submit" class="btn btn-primary"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#bvnk-icon-plus"></use></svg> Tạo tài khoản</button></form>
       </div>
-      <div class="panel"><div class="panel-head"><div><h3>Danh sách tài khoản</h3><p>Có thể khóa/mở tài khoản và cấp lại mật khẩu; không xóa tài khoản lịch sử</p></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Danh sách tài khoản <span id="recoveryPendingCounter" class="recovery-counter" hidden></span></h3><p>Có thể sửa thông tin liên hệ và xử lý yêu cầu quên mật khẩu; không xóa tài khoản lịch sử</p></div></div>
        <div class="table-scroll"><table class="data-table"><thead><tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Vai trò</th><th>Khoa/phòng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersBody"></tbody></table></div></div>
      </div>
     </section>
+    <div id="targetModal" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="targetModalTitle">
+     <div class="target-modal-card">
+      <div class="target-modal-header"><div><h3 id="targetModalTitle">Cấu hình mục tiêu</h3><p id="targetModalMeta" class="subtle">Chọn kiểu so sánh và nhập mục tiêu cho từng hạng mục.</p></div><button id="targetModalClose" class="btn btn-outline" type="button">Đóng</button></div>
+      <div class="target-modal-help">Mỗi chỉ số chỉ lưu một mục tiêu trong năm. Các chỉ số thông thường ưu tiên dòng “Toàn viện”; riêng chỉ số 7 và 8 không cần chọn hạng mục, mục tiêu được áp dụng cho tất cả khoa/phòng. Nếu chỉ số khác không có dòng “Toàn viện”, hãy chọn một hạng mục đại diện. Chọn “Chưa đặt” để xóa mục tiêu của chỉ số đó. Chỉ người có quyền quản lý mới được chỉnh sửa.</div>
+      <div class="target-table-scroll"><table class="data-table target-table"><thead><tr><th>Chỉ số</th><th>Phạm vi áp dụng / hạng mục</th><th>Trường số liệu</th><th>Điều kiện đạt</th><th>Giá trị mục tiêu / Ngưỡng</th><th>Đến (nếu chọn khoảng)</th><th>Ghi chú</th></tr></thead><tbody id="targetRows"></tbody></table></div>
+      <div class="target-modal-footer"><span>Chỉ số 7 và 8 áp dụng mục tiêu cho tất cả khoa/phòng; các chỉ số khác đánh giá theo hạng mục đã chọn.</span><div><button id="targetModalCancel" class="btn btn-outline" type="button">Hủy</button><button id="saveAnnualTargets" class="btn btn-primary" type="button">Lưu mục tiêu</button></div></div>
+     </div>
+    </div>
+    <div id="contactModal" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+     <div class="modal-card"><h3 id="contactTitle">Cập nhật thông tin xác minh</h3><p class="subtle">Chỉ nhập CCCD mới nếu muốn thay đổi. Hệ thống không lưu đầy đủ CCCD, chỉ lưu mã đối chiếu bảo vệ 4 số cuối.</p>
+      <form id="contactForm" class="stack">
+       <input type="hidden" id="contactUserId">
+       <label>Số điện thoại mới (không bắt buộc)<input id="contactPhone" class="control" type="tel" maxlength="16" placeholder="Để trống nếu giữ nguyên"></label>
+       <label>CCCD mới (không bắt buộc)<input id="contactCccd" class="control" type="text" inputmode="numeric" maxlength="12" placeholder="12 số; để trống nếu giữ nguyên"></label>
+       <div class="recovery-inline"><label><input id="contactClearPhone" type="checkbox"> Xóa số điện thoại</label><label><input id="contactClearCccd" type="checkbox"> Xóa CCCD</label></div>
+       <div class="form-buttons"><button class="btn btn-primary" type="submit">Lưu thông tin</button><button class="btn btn-outline" type="button" id="contactCancel">Đóng</button></div>
+      </form>
+     </div>
+    </div>
+    <div id="profileModal" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+     <div class="modal-card"><h3 id="profileTitle">Hồ sơ & thông tin khôi phục</h3><p class="subtle">Số điện thoại, CCCD là tùy chọn. Hệ thống cho phép tự đặt lại mật khẩu bằng 4 số cuối đã đăng ký. Nên sử dụng thêm OTP để tăng mức độ an toàn.</p>
+      <form id="profileForm" class="stack">
+       <label>Số điện thoại<input id="profilePhone" class="control" type="tel" maxlength="16" placeholder="VD: 0912345678"></label>
+       <label>CCCD (không bắt buộc)<input id="profileCccd" class="control" type="text" inputmode="numeric" maxlength="12" placeholder="12 số; để trống để giữ nguyên"></label>
+       <p id="profileCccdState" class="help-line"></p>
+       <div class="recovery-inline"><label><input id="profileClearPhone" type="checkbox"> Xóa số điện thoại</label><label><input id="profileClearCccd" type="checkbox"> Xóa CCCD</label></div>
+       <label>Mật khẩu hiện tại (bắt buộc để xác nhận)<input id="profileCurrentPassword" class="control" type="password" autocomplete="current-password" required></label>
+       <div class="form-buttons"><button class="btn btn-primary" type="submit">Cập nhật</button><button id="profileCancel" class="btn btn-outline" type="button">Đóng</button></div>
+      </form>
+     </div>
+    </div>
     <div id="credentialModal" class="modal-mask" hidden role="dialog" aria-modal="true" aria-labelledby="credentialTitle">
      <div class="modal-card"><h3 id="credentialTitle">Tài khoản đã được cấp</h3>
       <p class="subtle">Mật khẩu tạm thời chỉ hiển thị một lần. Hãy chuyển cho người dùng bằng kênh bảo mật.</p>
@@ -123,11 +279,11 @@
       <button id="closeCredential" class="btn btn-primary wide" type="button">Đã lưu thông tin, đóng</button>
      </div>
     </div>
-    <footer class="footer">© 2027 BV Ngoại khoa 115 Nghệ An · Hệ thống quản lý chỉ số chất lượng <span>Phiên bản thử nghiệm 1.1</span></footer>
+    <footer class="footer">© 2027 BV Ngoại khoa 115 Nghệ An · Hệ thống quản lý chỉ số chất lượng <span>Phiên bản thử nghiệm 2.5.4</span></footer>
    </main>
   </div>
  </div>
  <div id="toast" class="toast" role="status" aria-live="polite"></div>
- <script type="module" src="/assets/app.js"></script>
+ <script type="module" src="/assets/app.js?v=2.5.8"></script>
 </body>
 </html>

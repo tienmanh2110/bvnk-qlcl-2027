@@ -1,8 +1,18 @@
 import {db,sql} from '../lib/db.mjs';
 import {ok,method,rejectCrossOrigin,dataBody,numericInt,err,failure} from '../lib/http.mjs';
 import {requireUser,limitDepartment} from '../lib/auth.mjs';
-function parsePeriod(src){const year=numericInt(src.year??2027,2020,2100,'Năm');const period_type=src.period_type==='YEAR'?'YEAR':'MONTH'; const period_no=period_type==='YEAR'?0:numericInt(src.month??src.period_no??1,1,12,'Tháng');return {year,period_type,period_no};}
+function parsePeriod(src){
+ const year=numericInt(src.year??2027,2020,2100,'Năm');
+ const period_type=String(src.period_type||'MONTH').toUpperCase();
+ if(!['MONTH','QUARTER','YEAR'].includes(period_type))throw err('Chu kỳ báo cáo không hợp lệ');
+ const rawNo=period_type==='YEAR'?0:(period_type==='QUARTER'?(src.quarter??src.period_no??1):(src.month??src.period_no??1));
+ const period_no=period_type==='YEAR'?0:numericInt(rawNo,1,period_type==='QUARTER'?4:12,period_type==='QUARTER'?'Quý':'Tháng');
+ return {year,period_type,period_no};
+}
 async function deptFor(user,code){const deps=await sql('SELECT id,code,name FROM departments WHERE is_active=TRUE');return limitDepartment(user,String(code||user.department_code||''),deps);}
+function assertPeriodDepartment(department,period){
+ if(period.period_type==='QUARTER'&&department.code!=='CSKH')throw err('Chu kỳ theo quý chỉ áp dụng cho chỉ số 7 và 8 của Bộ phận Chăm sóc khách hàng.');
+}
 function valueOf(raw,type){
  if(raw===null||raw===undefined||raw==='') return {value_number:null,value_text:null};
  if(type==='TEXT') {const t=String(raw);if(t.length>2000)throw err('Nội dung vượt quá 2000 ký tự');return {value_number:null,value_text:t};}
@@ -15,7 +25,7 @@ export default async function handler(req,res){
  try{
   const user=await requireUser(req,res);if(!user)return;
   if(req.method==='GET'){
-    const p=parsePeriod(req.query);const d=await deptFor(user,req.query.department_code);
+    const p=parsePeriod(req.query);const d=await deptFor(user,req.query.department_code);assertPeriodDepartment(d,p);
     const [r]=await sql('SELECT id,status,submitted_at,approved_at,updated_at FROM reports WHERE owner_department_id=$1 AND report_year=$2 AND period_type=$3 AND period_no=$4',[d.id,p.year,p.period_type,p.period_no]);
     const values=r?await sql('SELECT rv.indicator_id,rv.item_id,rv.field_id,rv.value_number,rv.value_text FROM report_values rv WHERE rv.report_id=$1',[r.id]):[];
     const notes=r?await sql("SELECT item_id,indicator_id,note_text FROM report_notes WHERE report_id=$1 AND note_type='GENERAL'",[r.id]):[];
@@ -23,7 +33,7 @@ export default async function handler(req,res){
   }
   if(rejectCrossOrigin(req,res))return;
   const body=dataBody(req);
-  const p=parsePeriod(body);const d=await deptFor(user,body.department_code);
+  const p=parsePeriod(body);const d=await deptFor(user,body.department_code);assertPeriodDepartment(d,p);
   const action=String(body.action||'save');
   if(!['save','submit','return'].includes(action))throw err('Hành động không hợp lệ');
   const client=await db().connect();
@@ -40,10 +50,42 @@ export default async function handler(req,res){
    let report=existing.rows[0];
    if(report&&['SUBMITTED','APPROVED'].includes(report.status))throw err('Báo cáo đã gửi/đã duyệt, không thể chỉnh sửa. Liên hệ quản lý để mở lại.',409);
    if(!report){const created=await client.query(`INSERT INTO reports(owner_department_id,report_year,period_type,period_no,created_by) VALUES ($1,$2,$3,$4,$5) RETURNING id,status`,[d.id,p.year,p.period_type,p.period_no,user.id]);report=created.rows[0];}
-   const authorized=await client.query(`SELECT i.id AS indicator_id,ii.id AS item_id,f.id AS field_id,f.data_type
-      FROM indicators i JOIN indicator_items ii ON ii.indicator_id=i.id JOIN indicator_fields f ON f.indicator_id=i.id
-      WHERE i.owner_department_id=$1 AND i.period_type=$2 AND i.is_active=TRUE`,[d.id,p.period_type]);
+   // Cùng quy tắc chọn biểu mẫu với /api/catalog và /api/overview:
+   // năm 2026 ưu tiên cấu hình riêng; nếu chưa có thì dùng cấu hình hiệu lực năm 2027.
+   const authorized=await client.query(`WITH year_indicators AS (
+      SELECT i.*
+      FROM indicators i
+      WHERE i.is_active=TRUE
+        AND i.valid_from_year<=$3
+        AND (i.valid_to_year IS NULL OR i.valid_to_year>=$3)
+    ),
+    reference_indicators AS (
+      SELECT i.*
+      FROM indicators i
+      WHERE i.is_active=TRUE
+        AND i.valid_from_year<=2027
+        AND (i.valid_to_year IS NULL OR i.valid_to_year>=2027)
+    ),
+    effective_indicators AS (
+      SELECT * FROM year_indicators
+      UNION ALL
+      SELECT ref.*
+      FROM reference_indicators ref
+      WHERE $3=2026
+        AND NOT EXISTS (
+          SELECT 1 FROM year_indicators y
+          WHERE y.owner_department_id=ref.owner_department_id
+            AND y.period_type=ref.period_type
+        )
+    )
+    SELECT i.id AS indicator_id,ii.id AS item_id,f.id AS field_id,f.data_type
+    FROM effective_indicators i
+    JOIN indicator_items ii ON ii.indicator_id=i.id
+    JOIN indicator_fields f ON f.indicator_id=i.id AND f.value_source='INPUT'
+    WHERE i.owner_department_id=$1 AND i.period_type=$2 AND i.is_active=TRUE
+      AND ($2 <> 'QUARTER' OR i.code IN (7,8))`,[d.id,p.period_type,p.year]);
    const valid=new Map(authorized.rows.map(x=>[`${x.indicator_id}:${x.item_id}:${x.field_id}`,x]));
+   if(p.period_type==='QUARTER'&&valid.size===0)throw err('Chỉ số 7 và 8 chưa được cấu hình chu kỳ quý. Hãy chạy SQL nâng cấp trước khi nhập.');
    const entries=body.entries;
    if(!Array.isArray(entries)||entries.length>700)throw err('Danh sách dữ liệu không hợp lệ');
    const unique=new Set();
@@ -71,7 +113,9 @@ export default async function handler(req,res){
    }
    if(action==='submit'){
       if(valid.size===0)throw err('Khoa/phòng chưa có chỉ số của kỳ này');
-      const c=await client.query('SELECT COUNT(*)::int AS n FROM report_values WHERE report_id=$1',[report.id]);
+      const c=await client.query(`SELECT COUNT(*)::int AS n FROM report_values rv
+       JOIN indicator_fields f ON f.id=rv.field_id AND f.value_source='INPUT'
+       WHERE rv.report_id=$1`,[report.id]);
       if(c.rows[0].n<valid.size)throw err(`Còn thiếu ${valid.size-c.rows[0].n} ô dữ liệu. Hãy nhập đủ trước khi gửi.`);
       await client.query("UPDATE reports SET status='SUBMITTED',submitted_at=now(),updated_at=now() WHERE id=$1",[report.id]);
    }else{await client.query("UPDATE reports SET status='DRAFT',updated_at=now() WHERE id=$1",[report.id]);}
