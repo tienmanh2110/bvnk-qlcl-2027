@@ -1,0 +1,10 @@
+/* BVNK QLCL v2.0 — Công cụ tải mẫu và import Excel nhiều tháng ngay trên trang Nhập báo cáo */
+.entry-excel-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:0 22px 18px;border-top:1px solid #ecf2f7;padding-top:16px}
+.entry-excel-bar[hidden]{display:none!important}
+.entry-excel-bar .btn{min-height:36px;font-size:12px;font-weight:700;white-space:nowrap}
+.entry-excel-bar .btn:disabled{opacity:.45;cursor:not-allowed}
+.entry-excel-hint{color:#6c8399;font-size:12px;line-height:1.45;flex:1 1 275px}
+@media(max-width:700px){.entry-excel-bar{padding:16px 14px}.entry-excel-bar .btn{flex:1 1 145px;justify-content:center}}
+
+.action-bar #saveImportedMonths{background:#e8f5f3;color:#087a72;border-color:#b9e2dc}
+.action-bar #saveImportedMonths:hover:not(:disabled){background:#d9efeb}
